@@ -27,7 +27,6 @@
     link: p.link || L.nexus || '#',
     code: p.codigo || L.github || '#',
     img: p.imagem || '',
-    lic: p.licenca || 'gpl-3.0',
     featured: p.destaque !== false,
   }));
   let featured = projects.filter((p) => p.featured);
@@ -222,7 +221,7 @@
     a.target = '_blank';
     a.rel = 'noopener';
     a.append(el('span', 'lbl', 'source  →'));
-    li.append(el('span', 'src-n', p.n), el('span', 'src-name', p.title), el('span', 'src-lic', p.lic), a);
+    li.append(el('span', 'src-n', p.n), el('span', 'src-name', p.title), a);
     list.append(li);
   });
 

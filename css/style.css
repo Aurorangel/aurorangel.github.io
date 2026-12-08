@@ -318,7 +318,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .src-list { width: min(900px, 100%); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .src-row {
   display: grid;
-  grid-template-columns: 3.2em minmax(0, 1fr) auto auto;
+  grid-template-columns: 3.2em minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(12px, 2.5vw, 32px);
   padding: 14px 4px;
@@ -326,12 +326,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .src-n { color: var(--dim); font-size: 14px; letter-spacing: .2em; }
 .src-name { color: var(--ink); font-size: clamp(17px, 1.6vw, 22px); letter-spacing: .02em; }
-.src-lic { color: var(--muted); font-size: 13px; letter-spacing: .15em; }
 .src-row .btn { height: 38px; font-size: 13px; }
-.src-note { margin: 28px 0 0; color: var(--muted); font-size: 15px; letter-spacing: .05em; text-align: center; }
+.src-note { margin: 0 0 14px; color: var(--muted); font-size: 13px; letter-spacing: .12em; text-align: center; }
 @media (max-width: 560px) {
   .src-row { grid-template-columns: 2.6em minmax(0, 1fr) auto; }
-  .src-lic { display: none; }
 }
 
 /* =========================================================

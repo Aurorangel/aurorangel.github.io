@@ -40,7 +40,6 @@ Abra `js/conteudo.js`, copie um bloco `{ ... },` da lista `PROJETOS` e cole no f
 - O carrossel mostra no máximo `MAX_NO_CARROSSEL` projetos (hoje: 5). Se passar disso, ficam os mais recentes.
 - O número (01, 02…) é automático, pela ordem da lista.
 - Imagem no card (opcional): coloque o arquivo em `img/projetos/` e escreva o caminho, ex. `"img/projetos/meu-mod.webp"`.
-- Licença diferente de GPL-3 num projeto: adicione `licenca: "mit",` no bloco dele.
 
 ## Trocar os links do "my links"
 
