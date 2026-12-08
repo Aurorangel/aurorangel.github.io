@@ -243,7 +243,7 @@
   /* ---------- "ímã": cada rolagem leva para a seção seguinte ----------
      Só em telas grandes com mouse. Seções mais altas que a tela rolam
      normalmente até o fim e só então passam para a próxima. */
-  const IMA = { minLargura: 900, minAltura: 600, sensibilidade: 30 };
+  const IMA = { minLargura: 900, minAltura: 600, sensibilidade: 20 };
   const sections = $$('.sec');
   let locked = false, lockUntil = 0, acc = 0, unlockTimer = 0;
   const imaOn = () => finePointer && !reduce && innerWidth >= IMA.minLargura && innerHeight >= IMA.minAltura;
