@@ -46,17 +46,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: .6em;
   height: 40px;
   padding: 0 1.2em;
-  border: 1px solid var(--line);
-  background: rgba(0, 0, 0, .25);
+  position: relative;
+  isolation: isolate;
   color: var(--ink);
   font-size: clamp(13px, 1.05vw, 16px);
   letter-spacing: .15em;
   white-space: nowrap;
+}
+/* o "quadro" do botão é desenhado à parte: só ele mexe e dá zoom, o texto fica parado */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .25);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(var(--ms, 1));
   transition: border-color .35s, background-color .35s;
   will-change: transform;
 }
-.btn .lbl { display: inline-block; will-change: transform; }
-.btn.is-near, .btn:focus-visible { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
+.btn .lbl { display: inline-block; }
+.btn.is-near::before, .btn:focus-visible::before { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
 
 /* ---------- seções (cada slide do PPT vira uma) ---------- */
 .sec {
@@ -189,15 +199,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   visibility: hidden;
   pointer-events: none;
 }
-.drop .btn { width: max(100%, 200px); justify-content: flex-start; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; translate: 0 -8px; transition: opacity .35s var(--ease), translate .45s var(--ease), border-color .35s, background-color .35s; }
+.drop .btn { width: max(100%, 200px); justify-content: flex-start; opacity: 0; translate: 0 -8px; transition: opacity .35s var(--ease), translate .45s var(--ease); }
+.drop .btn::before { background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .drop .btn .arw { margin-left: auto; color: var(--muted); }
 .drop .static { cursor: default; }
-.ico-discord::before { content: "\f392"; font-family: "Font Awesome 6 Brands"; font-weight: 400; font-size: 1.15em; letter-spacing: 0; }
+.ico-discord { font-style: normal; }
+.ico-discord::before { content: "\f392"; font-family: "Font Awesome 6 Brands"; font-style: normal; font-weight: 400; font-size: 1.15em; letter-spacing: 0; }
 .nav-item.open .drop { visibility: visible; pointer-events: auto; }
 .nav-item.open .drop .btn { opacity: 1; translate: 0 0; }
 .nav-item.open .drop .btn:nth-child(2) { transition-delay: 60ms; }
 .nav-item.open .drop .btn:nth-child(3) { transition-delay: 120ms; }
-.nav-item.open > .btn { border-color: rgba(255, 255, 255, .85); }
+.nav-item.open > .btn::before { border-color: rgba(255, 255, 255, .85); }
 
 @media (max-width: 760px) {
   .nav { flex-wrap: wrap; justify-content: center; padding-top: 16px; }
@@ -260,8 +272,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: .01em;
   transition: color .6s;
 }
-.card-link { align-self: flex-start; height: 34px; padding: 0; border: 0; background: none; color: var(--dim); font-size: 13px; letter-spacing: .15em; pointer-events: none; }
-.card-link.is-near { background: none; color: var(--ink); }
+.card-link::before { display: none; }
+.card-link { align-self: flex-start; height: 34px; padding: 0; color: var(--dim); font-size: 13px; letter-spacing: .15em; pointer-events: none; }
+.card-link.is-near { color: var(--ink); }
 .card.is-active { cursor: default; }
 .card.is-active .card-in { border-color: rgba(255, 255, 255, .7); }
 .card.is-active .card-n, .card.is-active .card-link { color: var(--muted); }

@@ -334,8 +334,8 @@
         let allowed = r.width > 0;
         if (m.card && !m.card.classList.contains('is-active')) allowed = false;
         if (m.drop && !linksItem.classList.contains('open')) allowed = false;
-        const w = r.width / m.s, h = r.height / m.s;
-        const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
+        const w = r.width, h = r.height;
+        const cx = r.left + w / 2, cy = r.top + h / 2;
         const dx = px - cx, dy = py - cy;
         const pad = m.near ? MAG.soltar : 2;
         const inside = allowed && Math.abs(dx) < w / 2 + pad && Math.abs(dy) < h / 2 + pad;
@@ -347,8 +347,9 @@
         const left = Math.abs(tx - m.x) + Math.abs(ty - m.y) + Math.abs(ts - m.s) * 60;
         if (left > 0.05) moving = true;
         else { m.x = tx; m.y = ty; m.s = ts; }
-        const still = !m.x && !m.y && m.s === 1;
-        m.el.style.transform = still ? '' : `translate3d(${m.x.toFixed(2)}px, ${m.y.toFixed(2)}px, 0) scale(${m.s.toFixed(4)})`;
+        m.el.style.setProperty('--mx', `${m.x.toFixed(2)}px`);
+        m.el.style.setProperty('--my', `${m.y.toFixed(2)}px`);
+        m.el.style.setProperty('--ms', m.s.toFixed(4));
       });
       if (moving) kick();
     }
