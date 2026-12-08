@@ -257,6 +257,7 @@
     fontWait.then(() => { fontsOk = true; heroIO.observe($('.hero')); });
   }
 
+  let kickMag = null;
   /* ---------- menu "my links" ---------- */
   const linksItem = $('#links');
   const linksBtn = $('#links > .btn');
@@ -267,6 +268,7 @@
   linksBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     setOpen(!linksItem.classList.contains('open'));
+    if (typeof kickMag === 'function') kickMag();
   });
   document.addEventListener('click', (e) => { if (!linksItem.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
@@ -373,6 +375,7 @@
     }));
     let px = -1e5, py = -1e5, raf = 0;
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    kickMag = kick;
     const ease = 0.18;
 
     function tick() {
@@ -384,6 +387,7 @@
         let allowed = r.width > 0;
         if (m.card && !m.card.classList.contains('is-active')) allowed = false;
         if (m.drop && !linksItem.classList.contains('open')) allowed = false;
+        if (m.el === linksBtn && linksItem.classList.contains('open')) allowed = false; // aberto: "my links" volta pro lugar e não cobre a lista
         const w = r.width / m.s, h = r.height / m.s;
         const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
         const dx = px - cx, dy = py - cy;
