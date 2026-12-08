@@ -396,7 +396,7 @@
         if (inside !== m.near) {
           m.near = inside;
           m.el.classList.toggle('is-near', inside);
-          if (inside) { m.el.classList.remove('glint'); void m.el.offsetWidth; m.el.classList.add('glint'); }
+          m.el.classList.toggle('glint', inside);
         }
         const tx = inside ? dx * MAG.forca : 0;
         const ty = inside ? dy * MAG.forca * 1.3 : 0;
