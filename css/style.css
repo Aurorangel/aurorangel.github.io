@@ -61,11 +61,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   z-index: -1;
   border: 1px solid var(--line);
   background: rgba(0, 0, 0, .25);
-  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(var(--ms, 1));
   transition: border-color .35s, background-color .35s;
-  will-change: transform;
 }
+/* o efeito "ímã" move e dá zoom no botão inteiro (quadro + palavras juntos) */
+.mag { transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(var(--ms, 1)); will-change: transform; }
 .btn .lbl { display: inline-block; }
+/* brilho de aurora nas letras dos botões ao passar o mouse (mais rápido que o do título) */
+.btn.glint .bch { animation: aurora .75s ease-in-out both; animation-delay: calc(var(--i) * 28ms); }
 .btn.is-near::before, .btn:focus-visible::before { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
 
 /* ---------- seções (cada slide do PPT vira uma) ---------- */
@@ -173,13 +175,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-title .ch { display: inline-block; white-space: pre; }
 .js .hero-title .ch { opacity: 0; transform: translateY(.4em); filter: blur(10px); }
 .hero-title.on .ch {
-  animation: chIn 1s var(--ease) forwards, glint 1.6s ease-in-out forwards;
+  animation: chIn 1s var(--ease) forwards, aurora 2.2s ease-in-out forwards;
   animation-delay: calc(var(--i) * 55ms), calc(1.5s + var(--i) * 60ms);
 }
 @keyframes chIn { to { opacity: 1; transform: none; filter: none; } }
-@keyframes glint {
+/* aurora: verde → amarelo → vermelho, como no fundo. Cada letra começa um pouco depois
+   da anterior, então as cores aparecem em gradiente ao longo da palavra */
+@keyframes aurora {
   0%, 100% { color: var(--ink); text-shadow: none; }
-  45% { color: var(--glow); text-shadow: 0 0 18px rgba(80, 255, 160, .55), 0 0 42px rgba(255, 90, 120, .25); }
+  25% { color: #6dffa8; text-shadow: 0 0 16px rgba(70, 255, 150, .6); }
+  50% { color: #ffe36e; text-shadow: 0 0 16px rgba(255, 220, 90, .55); }
+  75% { color: #ff6a6a; text-shadow: 0 0 16px rgba(255, 80, 90, .55); }
 }
 .hero-title .rule { height: 1px; width: clamp(220px, 32vw, 520px); margin: 14px auto 0; background: var(--line); }
 .js .hero-title .rule { transform: scaleX(0); }

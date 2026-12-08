@@ -327,6 +327,25 @@
     if (step(down ? 1 : -1)) e.preventDefault();
   });
 
+  /* ---------- separa as letras dos botões (para o brilho de aurora) ---------- */
+  $$('.btn .lbl').forEach((lbl) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...c.textContent].forEach((ch) => {
+            const s = el('span', 'bch', ch);
+            s.style.setProperty('--i', i++);
+            frag.append(s);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && !c.classList.contains('ico-discord')) walk(c);
+      });
+    };
+    walk(lbl);
+  });
+
   /* ---------- botões "magnéticos": zoom + seguem o mouse ----------
      força   → quanto o botão acompanha o mouse (0 = nada, 1 = cola no mouse)
      zoom    → tamanho máximo quando o mouse está perto
@@ -353,12 +372,16 @@
         let allowed = r.width > 0;
         if (m.card && !m.card.classList.contains('is-active')) allowed = false;
         if (m.drop && !linksItem.classList.contains('open')) allowed = false;
-        const w = r.width, h = r.height;
-        const cx = r.left + w / 2, cy = r.top + h / 2;
+        const w = r.width / m.s, h = r.height / m.s;
+        const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
         const dx = px - cx, dy = py - cy;
         const pad = m.near ? MAG.soltar : 2;
         const inside = allowed && Math.abs(dx) < w / 2 + pad && Math.abs(dy) < h / 2 + pad;
-        if (inside !== m.near) { m.near = inside; m.el.classList.toggle('is-near', inside); }
+        if (inside !== m.near) {
+          m.near = inside;
+          m.el.classList.toggle('is-near', inside);
+          if (inside) { m.el.classList.remove('glint'); void m.el.offsetWidth; m.el.classList.add('glint'); }
+        }
         const tx = inside ? dx * MAG.forca : 0;
         const ty = inside ? dy * MAG.forca * 1.3 : 0;
         const ts = inside ? MAG.zoom : 1;
