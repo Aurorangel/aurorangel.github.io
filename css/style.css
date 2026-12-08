@@ -21,8 +21,11 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
 html { scroll-behavior: smooth; background: var(--bg); }
-@media (min-width: 900px) and (min-height: 640px) {
-  html { scroll-snap-type: y proximity; }
+/* "ímã" entre as seções: em telas grandes, cada rolagem para no começo de uma seção.
+   mandatory = sempre prende | always = não pula seção numa rolagem rápida */
+@media (min-width: 900px) and (min-height: 600px) {
+  html { scroll-snap-type: y mandatory; }
+  .sec { scroll-snap-stop: always; }
 }
 
 body {
