@@ -75,6 +75,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: relative;
   min-height: 100svh;
   padding: clamp(56px, 8vh, 96px) max(5vw, 16px);
+  padding-bottom: clamp(88px, 11vh, 110px); /* espaço pra seta de voltar ao topo */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,7 +137,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* =========================================================
    LANDING (slide 1)
    ========================================================= */
-.hero { padding: 0; justify-content: flex-start; overflow: hidden; }
+.hero { padding: 0 !important; justify-content: flex-start; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; }
 .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation: heroIn 2.8s var(--ease) both; }
 .hero-bg::after {
@@ -227,6 +228,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav .btn { width: auto; min-width: 96px; height: 38px; padding: 0 .9em; letter-spacing: .1em; }
   .drop { right: auto; left: 50%; transform: translateX(-50%); align-items: center; }
 }
+
+/* seta de voltar pro topo (mesmo modelo das setas do carrossel, apontando pra cima) */
+.to-top { position: absolute; right: max(4vw, 16px); bottom: clamp(16px, 4vh, 32px); z-index: 5; }
+.to-top .lbl { transform: rotate(90deg); }
 
 /* =========================================================
    HOME (slide 2)

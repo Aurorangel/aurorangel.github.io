@@ -41,6 +41,16 @@
     else e.textContent = v;
   });
 
+  /* ---------- seta "voltar pro topo" no canto de cada seção ---------- */
+  $$('.sec:not(.hero)').forEach((sec) => {
+    const a = el('a', 'btn mag car-btn to-top');
+    a.href = '#top';
+    a.setAttribute('aria-label', 'back to top');
+    a.dataset.r = '';
+    a.append(el('span', 'lbl', '‹'));
+    sec.append(a);
+  });
+
   /* ---------- título animado: separa em letras ---------- */
   const h1 = $('.hero-title h1');
   const titleText = h1.textContent.trim();
