@@ -317,10 +317,9 @@
   if (finePointer && !reduce) {
     const mags = $$('.mag').map((m) => ({
       el: m,
-      lbl: m.querySelector('.lbl'),
       card: m.closest('.card'),
       drop: m.closest('.drop'),
-      x: 0, y: 0, s: 1, lx: 0, ly: 0, near: false,
+      x: 0, y: 0, s: 1, near: false,
     }));
     let px = -1e5, py = -1e5, raf = 0;
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -344,15 +343,12 @@
         const tx = inside ? dx * MAG.forca : 0;
         const ty = inside ? dy * MAG.forca * 1.3 : 0;
         const ts = inside ? MAG.zoom : 1;
-        const tlx = inside ? dx * 0.1 : 0, tly = inside ? dy * 0.1 : 0;
         m.x += (tx - m.x) * ease; m.y += (ty - m.y) * ease; m.s += (ts - m.s) * ease;
-        m.lx += (tlx - m.lx) * ease; m.ly += (tly - m.ly) * ease;
-        const left = Math.abs(tx - m.x) + Math.abs(ty - m.y) + Math.abs(ts - m.s) * 60 + Math.abs(tlx - m.lx) + Math.abs(tly - m.ly);
+        const left = Math.abs(tx - m.x) + Math.abs(ty - m.y) + Math.abs(ts - m.s) * 60;
         if (left > 0.05) moving = true;
-        else { m.x = tx; m.y = ty; m.s = ts; m.lx = tlx; m.ly = tly; }
+        else { m.x = tx; m.y = ty; m.s = ts; }
         const still = !m.x && !m.y && m.s === 1;
         m.el.style.transform = still ? '' : `translate3d(${m.x.toFixed(2)}px, ${m.y.toFixed(2)}px, 0) scale(${m.s.toFixed(4)})`;
-        if (m.lbl) m.lbl.style.transform = (m.lx || m.ly) ? `translate3d(${m.lx.toFixed(2)}px, ${m.ly.toFixed(2)}px, 0)` : '';
       });
       if (moving) kick();
     }
