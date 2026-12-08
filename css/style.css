@@ -198,6 +198,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 10px;
   visibility: hidden;
   pointer-events: none;
+  transition: visibility 0s linear .6s; /* espera os itens sumirem antes de esconder */
 }
 .drop .btn { width: max(100%, 200px); justify-content: flex-start; opacity: 0; translate: 0 -8px; transition: opacity .35s var(--ease), translate .45s var(--ease); }
 .drop .btn::before { background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -205,7 +206,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .drop .static { cursor: default; }
 .ico-discord { font-style: normal; }
 .ico-discord::before { content: "\f392"; font-family: "Font Awesome 6 Brands"; font-style: normal; font-weight: 400; font-size: 1.15em; letter-spacing: 0; }
-.nav-item.open .drop { visibility: visible; pointer-events: auto; }
+.drop .btn:nth-child(1) { transition-delay: 120ms; } /* fechando: de baixo pra cima */
+.drop .btn:nth-child(2) { transition-delay: 60ms; }
+.drop .btn:nth-child(3) { transition-delay: 0ms; }
+.nav-item.open .drop { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.nav-item.open .drop .btn:nth-child(1) { transition-delay: 0ms; } /* abrindo: de cima pra baixo */
 .nav-item.open .drop .btn { opacity: 1; translate: 0 0; }
 .nav-item.open .drop .btn:nth-child(2) { transition-delay: 60ms; }
 .nav-item.open .drop .btn:nth-child(3) { transition-delay: 120ms; }

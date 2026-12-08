@@ -215,16 +215,35 @@
   });
 
   /* ---------- conteúdo aparecendo conforme desce ---------- */
+  // entra na tela → anima; sai totalmente da tela → "desarma" pra animar de novo na próxima visita
   const reveal = 'IntersectionObserver' in window && !reduce
     ? new IntersectionObserver((entries) => {
-        entries.filter((e) => e.isIntersecting).forEach((e, idx) => {
-          e.target.style.setProperty('--d', `${Math.min(idx, 7) * 110}ms`);
-          e.target.classList.add('on');
-          reveal.unobserve(e.target);
+        let idx = 0;
+        entries.forEach((e) => {
+          if (e.isIntersecting && e.intersectionRatio >= 0.12) {
+            if (e.target.classList.contains('on')) return;
+            e.target.style.setProperty('--d', `${Math.min(idx++, 7) * 110}ms`);
+            e.target.classList.add('on');
+          } else if (!e.isIntersecting) {
+            e.target.style.setProperty('--d', '0ms');
+            e.target.classList.remove('on');
+          }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+      }, { threshold: [0, 0.12] })
     : null;
   [...$$('[data-r]'), car].forEach((t) => (reveal ? reveal.observe(t) : t.classList.add('on')));
+
+  // título e botões do topo também repetem a animação quando você volta pra landing
+  if (reveal) {
+    let fontsOk = false;
+    const heroParts = [$('.hero-title'), $('.nav')];
+    const heroIO = new IntersectionObserver(([e]) => {
+      if (!fontsOk) return;
+      if (e.intersectionRatio >= 0.5) heroParts.forEach((h) => h.classList.add('on'));
+      else if (!e.isIntersecting) heroParts.forEach((h) => h.classList.remove('on'));
+    }, { threshold: [0, 0.5] });
+    fontWait.then(() => { fontsOk = true; heroIO.observe($('.hero')); });
+  }
 
   /* ---------- menu "my links" ---------- */
   const linksItem = $('#links');
