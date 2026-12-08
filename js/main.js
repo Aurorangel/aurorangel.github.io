@@ -240,6 +240,74 @@
   document.addEventListener('click', (e) => { if (!linksItem.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
+  /* ---------- "ímã": cada rolagem leva para a seção seguinte ----------
+     Só em telas grandes com mouse. Seções mais altas que a tela rolam
+     normalmente até o fim e só então passam para a próxima. */
+  const IMA = { minLargura: 900, minAltura: 600, sensibilidade: 30 };
+  const sections = $$('.sec');
+  let locked = false, lockUntil = 0, acc = 0, unlockTimer = 0;
+  const imaOn = () => finePointer && !reduce && innerWidth >= IMA.minLargura && innerHeight >= IMA.minAltura;
+  const currentIndex = () => {
+    const y = scrollY + 4;
+    let idx = 0;
+    sections.forEach((sec, i) => { if (sec.offsetTop <= y) idx = i; });
+    return idx;
+  };
+  const release = () => {
+    const wait = lockUntil - performance.now();
+    if (wait > 0) { unlockTimer = setTimeout(release, wait); return; }
+    locked = false;
+  };
+  const goSection = (i) => {
+    i = Math.max(0, Math.min(sections.length - 1, i));
+    locked = true;
+    lockUntil = performance.now() + 900;
+    window.scrollTo({ top: sections[i].offsetTop, behavior: 'smooth' });
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(release, 900);
+  };
+  // decide se a rolagem vira "pular de seção" (true) ou rolagem normal (false)
+  const step = (dir) => {
+    const i = currentIndex();
+    const sec = sections[i];
+    const top = sec.offsetTop;
+    const folga = parseFloat(getComputedStyle(sec).paddingBottom) || 0; // sobra que é só espaço vazio
+    const bottom = top + sec.offsetHeight - folga;
+    if (dir > 0 && bottom > scrollY + innerHeight + 4) return false; // ainda tem conteúdo abaixo
+    if (dir < 0 && scrollY > top + 4) {
+      if (scrollY - top < innerHeight) { goSection(i); return true; }
+      return false;
+    }
+    if (dir > 0 && i === sections.length - 1) return false;
+    goSection(i + dir);
+    return true;
+  };
+
+  addEventListener('wheel', (e) => {
+    if (!imaOn() || e.ctrlKey) return;
+    if (locked) {
+      e.preventDefault();
+      lockUntil = Math.max(lockUntil, performance.now() + 220); // absorve a inércia do touchpad
+      return;
+    }
+    acc += e.deltaY;
+    if (Math.abs(acc) < IMA.sensibilidade) { e.preventDefault(); return; }
+    const dir = acc > 0 ? 1 : -1;
+    acc = 0;
+    if (step(dir)) e.preventDefault();
+  }, { passive: false });
+
+  addEventListener('keydown', (e) => {
+    if (!imaOn() || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === ' ' && e.target.closest && e.target.closest('button, a')) return;
+    const down = ['PageDown', 'ArrowDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+    const up = ['PageUp', 'ArrowUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+    if (!down && !up) return;
+    if (locked) { e.preventDefault(); return; }
+    if (step(down ? 1 : -1)) e.preventDefault();
+  });
+
   /* ---------- botões "magnéticos": zoom + seguem o mouse ----------
      força   → quanto o botão acompanha o mouse (0 = nada, 1 = cola no mouse)
      zoom    → tamanho máximo quando o mouse está perto

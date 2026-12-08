@@ -21,12 +21,8 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 
 html { scroll-behavior: smooth; background: var(--bg); }
-/* "ímã" entre as seções: em telas grandes, cada rolagem para no começo de uma seção.
-   mandatory = sempre prende | always = não pula seção numa rolagem rápida */
-@media (min-width: 900px) and (min-height: 600px) {
-  html { scroll-snap-type: y mandatory; }
-  .sec { scroll-snap-stop: always; }
-}
+/* o "ímã" entre as seções é feito no js/main.js (seção "ímã") */
+
 
 body {
   margin: 0;
@@ -72,7 +68,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   align-items: center;
   justify-content: center;
   isolation: isolate;
-  scroll-snap-align: start;
 }
 .sec-title {
   margin: 0 0 clamp(36px, 6vh, 64px);
