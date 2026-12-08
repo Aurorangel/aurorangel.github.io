@@ -1,0 +1,300 @@
+/* =========================================================
+   main.js — animações e montagem do carrossel.
+   Você normalmente não precisa mexer aqui.
+   ========================================================= */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+
+  /* ---------- dados do conteudo.js (com valores padrão se algo faltar) ---------- */
+  let L = {}, P = [], MAX = 5;
+  try { L = LINKS || {}; } catch (e) {}
+  try { P = Array.isArray(PROJETOS) ? PROJETOS : []; } catch (e) {}
+  try { MAX = Math.max(1, MAX_NO_CARROSSEL | 0); } catch (e) {}
+
+  const projects = P.map((p, i) => ({
+    n: pad2(i + 1),
+    title: String(p.titulo || 'untitled'),
+    link: p.link || L.nexus || '#',
+    code: p.codigo || L.github || '#',
+    img: p.imagem || '',
+    lic: p.licenca || 'gpl-3.0',
+    featured: p.destaque !== false,
+  }));
+  let featured = projects.filter((p) => p.featured);
+  if (featured.length > MAX) featured = featured.slice(-MAX); // mantém os mais recentes
+
+  /* ---------- links do botão "my links" ---------- */
+  $$('[data-link]').forEach((e) => {
+    const v = L[e.dataset.link];
+    if (!v) return;
+    if (e.tagName === 'A') e.href = v;
+    else e.textContent = v;
+  });
+
+  /* ---------- título animado: separa em letras ---------- */
+  const h1 = $('.hero-title h1');
+  const titleText = h1.textContent.trim();
+  h1.setAttribute('aria-label', titleText);
+  h1.textContent = '';
+  let k = 0;
+  titleText.split(' ').forEach((word, wi) => {
+    if (wi) h1.append(' ');
+    const w = el('span', 'w');
+    w.style.whiteSpace = 'nowrap';
+    w.setAttribute('aria-hidden', 'true');
+    [...word].forEach((c) => {
+      const s = el('span', 'ch', c);
+      s.style.setProperty('--i', k++);
+      w.append(s);
+    });
+    h1.append(w);
+  });
+
+  const startIntro = () => requestAnimationFrame(() => {
+    $('.hero-title').classList.add('on');
+    $('.nav').classList.add('on');
+  });
+  const fontWait = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]) : Promise.resolve();
+  fontWait.then(startIntro);
+
+  /* ---------- carrossel de projetos ---------- */
+  const car = $('.car');
+  const stage = $('.car-stage');
+  const dotsBox = $('.car-dots');
+  const n = featured.length;
+  let active = 0;
+
+  const cards = featured.map((p, i) => {
+    const card = el('article', 'card');
+    const inner = el('div', 'card-in');
+    if (p.img) {
+      const bg = el('div', 'card-bg');
+      const im = el('img');
+      im.src = p.img;
+      im.alt = '';
+      im.loading = 'lazy';
+      bg.append(im);
+      inner.append(bg);
+    }
+    const a = el('a', 'btn mag card-link');
+    a.href = p.link;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.append(el('span', 'lbl', 'view project  →'));
+    inner.append(el('span', 'card-n', p.n), el('h3', '', p.title), a);
+    card.append(inner);
+    card.addEventListener('click', (ev) => {
+      if (swiped) { ev.preventDefault(); return; }
+      if (i !== active) { ev.preventDefault(); go(i); }
+    });
+    stage.append(card);
+    return card;
+  });
+
+  const dots = featured.map((p, i) => {
+    const d = el('button', 'dot');
+    d.type = 'button';
+    d.setAttribute('aria-label', `project ${p.n}: ${p.title}`);
+    d.addEventListener('click', () => go(i));
+    dotsBox.append(d);
+    return d;
+  });
+
+  // distância de cada card até o card do meio (-1 esquerda, 0 meio, 1 direita, 2/-2 escondido)
+  const offOf = (i) => {
+    let o = (((i - active) % n) + n) % n;
+    if (o > n / 2) o -= n;
+    return Math.max(-2, Math.min(2, o));
+  };
+  const place = (c, o, instant) => {
+    c.classList.toggle('no-anim', !!instant);
+    c.style.setProperty('--off', o);
+    c.style.setProperty('--sc', o === 0 ? 1 : Math.abs(o) === 1 ? 0.86 : 0.7);
+    c.style.setProperty('--z', 3 - Math.abs(o));
+    c.style.opacity = Math.abs(o) <= 1 ? 1 : 0;
+    c.style.pointerEvents = Math.abs(o) <= 1 ? '' : 'none';
+    c._pos = o;
+  };
+  const layout = (dir) => {
+    cards.forEach((c, i) => {
+      const t = offOf(i);
+      const pos = c._pos;
+      clearTimeout(c._tm);
+      if (pos === undefined) { place(c, t, true); return; }
+      if (Math.abs(t - pos) <= 1) { place(c, t); return; }
+      if (Math.abs(t) === 2) { // vai sumir: sai pelo lado em que estava
+        place(c, pos !== 0 ? Math.sign(pos) * 2 : dir > 0 ? -2 : 2);
+        return;
+      }
+      const enter = t !== 0 ? Math.sign(t) * 2 : dir > 0 ? 2 : -2; // vai aparecer: entra pelo lado certo
+      if (Math.abs(pos) === 2) {
+        place(c, enter, true);
+        void c.offsetWidth;
+        place(c, t);
+        return;
+      }
+      place(c, Math.sign(pos) * 2 || (dir > 0 ? -2 : 2));
+      c._tm = setTimeout(() => { place(c, enter, true); void c.offsetWidth; place(c, t); }, 380);
+    });
+  };
+  const paint = () => {
+    cards.forEach((c, i) => {
+      const on = i === active;
+      c.classList.toggle('is-active', on);
+      c.querySelector('.card-link').tabIndex = on ? 0 : -1;
+    });
+    dots.forEach((d, i) => {
+      d.classList.toggle('is-active', i === active);
+      d.setAttribute('aria-current', i === active ? 'true' : 'false');
+    });
+  };
+  function go(i, dir) {
+    if (n < 2) return;
+    i = ((i % n) + n) % n;
+    if (i === active) return;
+    if (dir === undefined) dir = offOf(i) > 0 ? 1 : -1;
+    active = i;
+    layout(dir);
+    paint();
+  }
+
+  if (n === 0) {
+    car.replaceChildren(el('p', 'car-empty', 'projects coming soon'));
+  } else {
+    layout(1);
+    cards.forEach((c) => c.style.setProperty('--k', Math.abs(c._pos))); // meio entra primeiro
+    paint();
+    if (n < 2) $('.car-ctrl').hidden = true;
+    $$('.car-btn').forEach((b) => b.addEventListener('click', () => {
+      const d = Number(b.dataset.dir);
+      go(active + d, d);
+    }));
+    car.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { go(active + 1, 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(active - 1, -1); e.preventDefault(); }
+    });
+  }
+
+  // arrastar com o dedo / mouse
+  let sx = null, swiped = false;
+  stage.addEventListener('pointerdown', (e) => { sx = e.clientX; swiped = false; });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  stage.addEventListener('pointerup', (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 45) {
+      swiped = true;
+      setTimeout(() => { swiped = false; }, 60);
+      go(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }
+  });
+
+  /* ---------- sources: lista de todos os projetos ---------- */
+  const list = $('.src-list');
+  projects.forEach((p) => {
+    const li = el('li', 'src-row');
+    li.dataset.r = '';
+    const a = el('a', 'btn mag');
+    a.href = p.code;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.append(el('span', 'lbl', 'source  →'));
+    li.append(el('span', 'src-n', p.n), el('span', 'src-name', p.title), el('span', 'src-lic', p.lic), a);
+    list.append(li);
+  });
+
+  /* ---------- conteúdo aparecendo conforme desce ---------- */
+  const reveal = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver((entries) => {
+        entries.filter((e) => e.isIntersecting).forEach((e, idx) => {
+          e.target.style.setProperty('--d', `${Math.min(idx, 7) * 110}ms`);
+          e.target.classList.add('on');
+          reveal.unobserve(e.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+    : null;
+  [...$$('[data-r]'), car].forEach((t) => (reveal ? reveal.observe(t) : t.classList.add('on')));
+
+  /* ---------- menu "my links" ---------- */
+  const linksItem = $('#links');
+  const linksBtn = $('#links > .btn');
+  const setOpen = (o) => {
+    linksItem.classList.toggle('open', o);
+    linksBtn.setAttribute('aria-expanded', String(o));
+  };
+  linksBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!linksItem.classList.contains('open'));
+  });
+  document.addEventListener('click', (e) => { if (!linksItem.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  /* ---------- botões "magnéticos": zoom + seguem o mouse ----------
+     força   → quanto o botão acompanha o mouse (0 = nada, 1 = cola no mouse)
+     zoom    → tamanho máximo quando o mouse está perto
+     soltar  → distância (px) além da borda pra ele voltar ao normal */
+  const MAG = { forca: 0.3, zoom: 1.08, soltar: 30 };
+
+  if (finePointer && !reduce) {
+    const mags = $$('.mag').map((m) => ({
+      el: m,
+      lbl: m.querySelector('.lbl'),
+      card: m.closest('.card'),
+      drop: m.closest('.drop'),
+      x: 0, y: 0, s: 1, lx: 0, ly: 0, near: false,
+    }));
+    let px = -1e5, py = -1e5, raf = 0;
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const ease = 0.18;
+
+    function tick() {
+      raf = 0;
+      let moving = false;
+      const rects = mags.map((m) => m.el.getBoundingClientRect()); // lê tudo antes de escrever
+      mags.forEach((m, i) => {
+        const r = rects[i];
+        let allowed = r.width > 0;
+        if (m.card && !m.card.classList.contains('is-active')) allowed = false;
+        if (m.drop && !linksItem.classList.contains('open')) allowed = false;
+        const w = r.width / m.s, h = r.height / m.s;
+        const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
+        const dx = px - cx, dy = py - cy;
+        const pad = m.near ? MAG.soltar : 2;
+        const inside = allowed && Math.abs(dx) < w / 2 + pad && Math.abs(dy) < h / 2 + pad;
+        if (inside !== m.near) { m.near = inside; m.el.classList.toggle('is-near', inside); }
+        const tx = inside ? dx * MAG.forca : 0;
+        const ty = inside ? dy * MAG.forca * 1.3 : 0;
+        const ts = inside ? MAG.zoom : 1;
+        const tlx = inside ? dx * 0.1 : 0, tly = inside ? dy * 0.1 : 0;
+        m.x += (tx - m.x) * ease; m.y += (ty - m.y) * ease; m.s += (ts - m.s) * ease;
+        m.lx += (tlx - m.lx) * ease; m.ly += (tly - m.ly) * ease;
+        const left = Math.abs(tx - m.x) + Math.abs(ty - m.y) + Math.abs(ts - m.s) * 60 + Math.abs(tlx - m.lx) + Math.abs(tly - m.ly);
+        if (left > 0.05) moving = true;
+        else { m.x = tx; m.y = ty; m.s = ts; m.lx = tlx; m.ly = tly; }
+        const still = !m.x && !m.y && m.s === 1;
+        m.el.style.transform = still ? '' : `translate3d(${m.x.toFixed(2)}px, ${m.y.toFixed(2)}px, 0) scale(${m.s.toFixed(4)})`;
+        if (m.lbl) m.lbl.style.transform = (m.lx || m.ly) ? `translate3d(${m.lx.toFixed(2)}px, ${m.ly.toFixed(2)}px, 0)` : '';
+      });
+      if (moving) kick();
+    }
+
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY;
+      kick();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { px = py = -1e5; kick(); });
+    addEventListener('scroll', kick, { passive: true });
+  }
+}

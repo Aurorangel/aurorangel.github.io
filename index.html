@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>aurorangel's haven</title>
+  <meta name="description" content="aurorangel's haven: skyrim plugins and mods by aurora, free for everyone to enjoy.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="aurorangel's haven">
+  <meta property="og:description" content="skyrim plugins and mods by aurora, free for everyone to enjoy.">
+  <meta property="og:image" content="https://aurorangel.github.io/img/og.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- liga as animações só quando o JavaScript está ativo -->
+  <script>document.documentElement.classList.add('js')</script>
+
+  <!-- fonte Jost (a mesma do PPT) e ícone do Discord -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5/index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" as="image" href="img/hero.webp">
+</head>
+<body>
+
+  <!-- ================= LANDING (slide 1) ================= -->
+  <header class="sec hero" id="top">
+    <div class="hero-bg"><img src="img/hero.webp" alt="" fetchpriority="high"></div>
+
+    <nav class="nav" aria-label="main">
+      <div class="nav-item" style="--i:0"><a class="btn mag" href="#home"><span class="lbl">home</span></a></div>
+      <div class="nav-item" style="--i:1"><a class="btn mag" href="#projects"><span class="lbl">projects</span></a></div>
+      <div class="nav-item" style="--i:2"><a class="btn mag" href="#sources"><span class="lbl">sources</span></a></div>
+      <div class="nav-item" style="--i:3"><a class="btn mag" href="#about"><span class="lbl">about me</span></a></div>
+      <div class="nav-item" style="--i:4" id="links">
+        <button class="btn mag" type="button" aria-expanded="false" aria-controls="links-menu"><span class="lbl">my links</span></button>
+        <div class="drop" id="links-menu">
+          <a class="btn mag" data-link="nexus" href="https://www.nexusmods.com/profile/imAurorangel" target="_blank" rel="noopener"><span class="lbl">nexus mods</span><span class="arw">↗</span></a>
+          <a class="btn mag" data-link="gunslol" href="https://guns.lol/aurorangel" target="_blank" rel="noopener"><span class="lbl">guns.lol</span><span class="arw">↗</span></a>
+          <div class="btn mag static"><span class="lbl"><i class="ico-discord" aria-label="discord"></i> <span data-link="discord">@aurorangel_</span></span></div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-title">
+      <h1>aurorangel's haven</h1>
+      <div class="rule"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME (slide 2) ================= -->
+    <section class="sec" id="home">
+      <h2 class="sec-title" data-r>aurorangel's haven</h2>
+      <div class="split">
+        <div class="prose">
+          <h3 data-r>welcome, traveler!</h3>
+          <p data-r>come in, feel yourself at home. u can even put your feet on the couch but be sure to take of your shoes first.</p>
+          <p data-r>feel free to browse, download and tinker with the files available. i follow GLP-3 and just ask for crediting.</p>
+          <p data-r>look around, grab what you like, and come back as often as you feel like. new projects land here first along with my Nexus page.</p>
+        </div>
+        <div class="vline" data-r="line"></div>
+        <div class="frame portrait" data-r="img"><img src="img/portrait.webp" alt="aurora's character, with long grey hair and cat ears" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS (slide 3) =================
+         Os cards são criados pelo js/main.js a partir da lista em js/conteudo.js -->
+    <section class="sec projects" id="projects">
+      <h2 class="sec-title" data-r>projects</h2>
+      <div class="car" tabindex="0" aria-roledescription="carousel" aria-label="featured projects">
+        <div class="car-stage"></div>
+        <div class="car-ctrl">
+          <button class="btn mag car-btn" type="button" data-dir="-1" aria-label="previous project"><span class="lbl">‹</span></button>
+          <div class="car-dots"></div>
+          <button class="btn mag car-btn" type="button" data-dir="1" aria-label="next project"><span class="lbl">›</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOURCES =================
+         A lista também vem de js/conteudo.js (todos os projetos, não só os do carrossel) -->
+    <section class="sec" id="sources">
+      <h2 class="sec-title" data-r>sources</h2>
+      <ol class="src-list"></ol>
+    </section>
+
+    <!-- ================= ABOUT ME (slide 4) ================= -->
+    <section class="sec" id="about">
+      <h2 class="sec-title" data-r>about me</h2>
+      <div class="split">
+        <div class="prose">
+          <h3 data-r>hi, i'm aurora!</h3>
+          <p data-r>competitive drinker, upper-case hater, cat ear enjoyer (but furry hater). lover of badly taken screenshots. fan of the gender fluid. stem graduate. almost an aerospace engineer.</p>
+          <p data-r>i'm the creator of aurorangel's haven, where i save some plugins for me, but free for everyone to enjoy.</p>
+        </div>
+        <div class="vline" data-r="line"></div>
+        <div class="gallery">
+          <div class="frame tall" data-r="img"><img src="img/about-1.webp" alt="a figure in a dark forest under floating rocks" loading="lazy"></div>
+          <div class="frame" data-r="img"><img src="img/about-2.webp" alt="pink aurora over a dark mountain" loading="lazy"></div>
+          <div class="frame" data-r="img"><img src="img/about-3.webp" alt="a stone arch at dusk" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FIM (slide 5) ================= -->
+  <footer class="sec outro">
+    <div class="outro-bg"><img src="img/footer.webp" alt="" loading="lazy"></div>
+    <div class="prose">
+      <h3 data-r>thank u! sz</h3>
+      <p data-r>do come back!</p>
+    </div>
+  </footer>
+
+  <script src="js/conteudo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

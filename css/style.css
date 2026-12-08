@@ -1,0 +1,338 @@
+/* =========================================================
+   aurorangel's haven — estilo
+   Paleta e fontes tiradas do seu PPT:
+   fundo preto, texto branco/cinza, bordas cinza finas, fonte Jost.
+   ========================================================= */
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --ink: #fff;          /* títulos */
+  --text: #d0d0d0;      /* parágrafos */
+  --muted: #a6a6a6;     /* textos secundários */
+  --dim: #6e6e6e;       /* cards laterais */
+  --line: rgba(166, 166, 166, .45); /* bordas e divisórias */
+  --glow: #9dffc8;      /* verde da aurora (brilho do título) */
+  --font: "Jost Variable", "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+  --radius: clamp(18px, 2.4vw, 30px);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; background: var(--bg); }
+@media (min-width: 900px) and (min-height: 640px) {
+  html { scroll-snap-type: y proximity; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- botão padrão (mesmo modelo do PPT) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  height: 40px;
+  padding: 0 1.2em;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .25);
+  color: var(--ink);
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: .15em;
+  white-space: nowrap;
+  transition: border-color .35s, background-color .35s;
+  will-change: transform;
+}
+.btn .lbl { display: inline-block; will-change: transform; }
+.btn.is-near, .btn:focus-visible { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
+
+/* ---------- seções (cada slide do PPT vira uma) ---------- */
+.sec {
+  position: relative;
+  min-height: 100svh;
+  padding: clamp(56px, 8vh, 96px) max(5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  scroll-snap-align: start;
+}
+.sec-title {
+  margin: 0 0 clamp(36px, 6vh, 64px);
+  color: var(--ink);
+  font-weight: 300;
+  font-size: clamp(30px, 3.75vw, 52px);
+  line-height: 1.1;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+/* duas colunas com divisória no meio (home e about me) */
+.split {
+  width: min(1180px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: clamp(32px, 5.5vw, 88px);
+  align-items: center;
+}
+.vline { width: 1px; align-self: stretch; min-height: clamp(360px, 62svh, 520px); background: var(--line); transform-origin: top; }
+.prose h3 {
+  margin: 0 0 1em;
+  color: var(--ink);
+  font-weight: 300;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: .07em;
+}
+.prose p { margin: 0 0 1.3em; max-width: 34em; font-size: clamp(16px, 1.3vw, 19px); }
+.frame { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #0b0b0b; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .vline { display: none; }
+}
+
+/* ---------- animação de entrada no scroll ----------
+   Só esconde se o JavaScript estiver ativo (classe .js no <html>). */
+.js [data-r] {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition: opacity .9s var(--ease), transform 1s var(--ease), filter .9s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-r="line"] { transform: scaleY(0); filter: none; }
+.js [data-r="img"] { transform: scale(.94); clip-path: inset(18% 0 0 0 round var(--radius)); transition-property: opacity, transform, filter, clip-path; transition-duration: .9s, 1.2s, .9s, 1.2s; }
+.js [data-r].on { opacity: 1; transform: none; filter: none; }
+.js [data-r="img"].on { clip-path: inset(0 0 0 0 round var(--radius)); }
+
+
+
+/* =========================================================
+   LANDING (slide 1)
+   ========================================================= */
+.hero { padding: 0; justify-content: flex-start; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; animation: heroIn 2.8s var(--ease) both; }
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.7) 0%, rgba(0,0,0,.2) 22%, rgba(0,0,0,.25) 62%, #000 100%);
+}
+@keyframes heroIn { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
+
+.nav {
+  position: relative;
+  z-index: 5;
+  width: min(1080px, 100%);
+  padding: 21px max(4vw, 16px) 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.nav .btn { width: clamp(104px, 10.9vw, 160px); }
+.nav-item { position: relative; }
+.js .nav-item { opacity: 0; transform: translateY(-10px); }
+.nav.on .nav-item { animation: navIn .8s var(--ease) forwards; animation-delay: calc(var(--i) * 90ms); }
+@keyframes navIn { to { opacity: 1; transform: none; } }
+
+/* título animado */
+.hero-title { margin-top: clamp(80px, 16svh, 170px); text-align: center; }
+.hero-title h1 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 300;
+  font-size: clamp(34px, 4vw, 68px);
+  line-height: 1.15;
+  letter-spacing: .08em;
+}
+.hero-title .ch { display: inline-block; white-space: pre; }
+.js .hero-title .ch { opacity: 0; transform: translateY(.4em); filter: blur(10px); }
+.hero-title.on .ch {
+  animation: chIn 1s var(--ease) forwards, glint 1.6s ease-in-out forwards;
+  animation-delay: calc(var(--i) * 55ms), calc(1.5s + var(--i) * 60ms);
+}
+@keyframes chIn { to { opacity: 1; transform: none; filter: none; } }
+@keyframes glint {
+  0%, 100% { color: var(--ink); text-shadow: none; }
+  45% { color: var(--glow); text-shadow: 0 0 18px rgba(80, 255, 160, .55), 0 0 42px rgba(255, 90, 120, .25); }
+}
+.hero-title .rule { height: 1px; width: clamp(220px, 32vw, 520px); margin: 14px auto 0; background: var(--line); }
+.js .hero-title .rule { transform: scaleX(0); }
+.hero-title.on .rule { animation: ruleIn 1.1s var(--ease) forwards; animation-delay: .9s; }
+@keyframes ruleIn { to { transform: scaleX(1); } }
+
+/* ---------- dropdown "my links" ---------- */
+.drop {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.drop .btn { width: max(100%, 200px); justify-content: flex-start; background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; translate: 0 -8px; transition: opacity .35s var(--ease), translate .45s var(--ease), border-color .35s, background-color .35s; }
+.drop .btn .arw { margin-left: auto; color: var(--muted); }
+.drop .static { cursor: default; }
+.ico-discord::before { content: "\f392"; font-family: "Font Awesome 6 Brands"; font-weight: 400; font-size: 1.15em; letter-spacing: 0; }
+.nav-item.open .drop { visibility: visible; pointer-events: auto; }
+.nav-item.open .drop .btn { opacity: 1; translate: 0 0; }
+.nav-item.open .drop .btn:nth-child(2) { transition-delay: 60ms; }
+.nav-item.open .drop .btn:nth-child(3) { transition-delay: 120ms; }
+.nav-item.open > .btn { border-color: rgba(255, 255, 255, .85); }
+
+@media (max-width: 760px) {
+  .nav { flex-wrap: wrap; justify-content: center; padding-top: 16px; }
+  .nav .btn { width: auto; min-width: 96px; height: 38px; padding: 0 .9em; letter-spacing: .1em; }
+  .drop { right: auto; left: 50%; transform: translateX(-50%); align-items: center; }
+}
+
+/* =========================================================
+   HOME (slide 2)
+   ========================================================= */
+.portrait { width: min(480px, 100%); aspect-ratio: 1000 / 959; justify-self: center; }
+
+/* =========================================================
+   PROJECTS (slide 3) — carrossel
+   ========================================================= */
+.projects { overflow: hidden; }
+.car { width: 100%; outline: none; }
+.car-stage {
+  --card: clamp(230px, 31.5vw, 403px);
+  position: relative;
+  height: var(--card);
+  touch-action: pan-y;
+}
+.card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card);
+  height: var(--card);
+  margin-left: calc(var(--card) / -2);
+  transform: translateX(calc(var(--off) * 102.5%)) scale(var(--sc));
+  transition: transform .8s var(--ease), opacity .6s var(--ease);
+  z-index: var(--z);
+  cursor: pointer;
+}
+.card.no-anim { transition: none; }
+.card-in {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.3vw, 30px);
+  border: 1px solid var(--line);
+  background: #000;
+  transition: border-color .6s, background-color .6s;
+}
+.js .car:not(.on) .card-in { opacity: 0; transform: translateY(40px); filter: blur(8px); }
+.car.on .card-in { animation: chIn 1s var(--ease) both; animation-delay: calc(var(--k) * 120ms); }
+.card-bg { position: absolute; inset: 0; z-index: 0; }
+.card-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .28; transition: opacity .6s, transform 1.2s var(--ease); }
+.card-in > :not(.card-bg) { position: relative; z-index: 1; }
+.card-n { color: var(--dim); font-size: 14px; letter-spacing: .2em; transition: color .6s; }
+.card h3 {
+  margin: auto 0 .45em;
+  color: var(--dim);
+  font-weight: 400;
+  font-size: clamp(21px, 2.3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: .01em;
+  transition: color .6s;
+}
+.card-link { align-self: flex-start; height: 34px; padding: 0; border: 0; background: none; color: var(--dim); font-size: 13px; letter-spacing: .15em; pointer-events: none; }
+.card-link.is-near { background: none; color: var(--ink); }
+.card.is-active { cursor: default; }
+.card.is-active .card-in { border-color: rgba(255, 255, 255, .7); }
+.card.is-active .card-n, .card.is-active .card-link { color: var(--muted); }
+.card.is-active h3 { color: var(--ink); }
+.card.is-active .card-link { pointer-events: auto; }
+.card.is-active .card-bg img { opacity: .45; }
+.card:not(.is-active):hover .card-in { border-color: rgba(166, 166, 166, .8); }
+
+.car-ctrl { margin-top: clamp(28px, 6vh, 44px); display: flex; align-items: center; justify-content: center; gap: clamp(20px, 3vw, 40px); }
+.car-btn { width: 44px; height: 44px; padding: 0; font-size: 22px; letter-spacing: 0; }
+.car-dots { display: flex; gap: 2px; }
+.dot { width: 26px; height: 26px; display: grid; place-items: center; }
+.dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(166, 166, 166, .6); transition: background-color .4s, border-color .4s, transform .4s var(--ease); }
+.dot.is-active::before { background: var(--ink); border-color: var(--ink); }
+.dot:hover::before { transform: scale(1.3); }
+.car-empty { text-align: center; color: var(--muted); letter-spacing: .1em; }
+
+/* =========================================================
+   SOURCES
+   ========================================================= */
+.src-list { width: min(900px, 100%); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.src-row {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 32px);
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.src-n { color: var(--dim); font-size: 14px; letter-spacing: .2em; }
+.src-name { color: var(--ink); font-size: clamp(17px, 1.6vw, 22px); letter-spacing: .02em; }
+.src-lic { color: var(--muted); font-size: 13px; letter-spacing: .15em; }
+.src-row .btn { height: 38px; font-size: 13px; }
+.src-note { margin: 28px 0 0; color: var(--muted); font-size: 15px; letter-spacing: .05em; text-align: center; }
+@media (max-width: 560px) {
+  .src-row { grid-template-columns: 2.6em minmax(0, 1fr) auto; }
+  .src-lic { display: none; }
+}
+
+/* =========================================================
+   ABOUT ME (slide 4)
+   ========================================================= */
+.gallery {
+  width: min(520px, 100%);
+  justify-self: center;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(10px, 1.2vw, 16px);
+  aspect-ratio: 520 / 460;
+}
+.gallery .tall { grid-row: span 2; }
+
+/* =========================================================
+   FIM (slide 5)
+   ========================================================= */
+.outro { align-items: flex-start; overflow: hidden; }
+.outro-bg { position: absolute; inset: 0; z-index: -1; }
+.outro-bg img { position: absolute; top: 0; right: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.outro-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, #000 0%, #000 12%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.15) 70%, rgba(0,0,0,0) 100%), linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 14%); }
+.outro .prose { width: min(1180px, 100%); margin: 0 auto; }
+.outro h3 { margin-bottom: .8em; }
+@media (min-width: 761px) {
+  .outro-bg img { left: 10.7%; width: 100%; }
+}
+
+/* quem pede "menos movimento" no sistema vê tudo parado e visível */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-r], .js .nav-item, .js .hero-title .ch, .js .hero-title .rule, .js .car .card-in { opacity: 1; transform: none; filter: none; clip-path: none; }
+}
