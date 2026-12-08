@@ -47,7 +47,9 @@
     a.href = '#top';
     a.setAttribute('aria-label', 'back to top');
     a.dataset.r = '';
-    a.append(el('span', 'lbl', '‹'));
+    const lbl = el('span', 'lbl');
+    lbl.innerHTML = '<svg class="chev" viewBox="0 0 14 9" aria-hidden="true"><polyline points="1.5,7.5 7,2 12.5,7.5"/></svg>';
+    a.append(lbl);
     sec.append(a);
   });
 
