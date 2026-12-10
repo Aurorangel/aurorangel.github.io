@@ -67,7 +67,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mag { transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(var(--ms, 1)); will-change: transform; }
 .btn .lbl { display: inline-block; }
 /* setinha discreta de "abre outra página" (botão sources) */
-.btn .ext { margin-left: -.35em; font-size: .7em; letter-spacing: 0; color: var(--muted); align-self: flex-start; margin-top: .55em; }
+.btn .ext { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid; color: var(--muted); pointer-events: none; }
+.btn.glint .ext { animation: aurora .75s ease-in-out infinite; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* brilho de aurora nas letras dos botões ao passar o mouse (mais rápido que o do título) */
 .btn.glint .bch { animation: aurora .75s ease-in-out infinite; animation-delay: calc(var(--i) * 28ms); } /* repete enquanto o mouse estiver em cima */
 .btn.is-near::before, .btn:focus-visible::before { border-color: rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .06); }
