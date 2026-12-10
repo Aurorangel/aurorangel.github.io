@@ -68,6 +68,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn .lbl { display: inline-block; }
 /* setinha discreta de "abre outra página" (botão sources) */
 .btn .ext { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid; color: var(--muted); pointer-events: none; }
+.btn .ext.down { top: auto; bottom: 5px; border-top: 0; border-bottom: 1px solid; } /* cantoneira de baixo (my links: abre uma lista) */
 .btn.glint .ext { animation: aurora .75s ease-in-out infinite; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* brilho de aurora nas letras dos botões ao passar o mouse (mais rápido que o do título) */
@@ -213,7 +214,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .drop .btn { width: max(100%, 200px); justify-content: flex-start; opacity: 0; translate: 0 -8px; transition: opacity .35s var(--ease), translate .45s var(--ease); }
 .drop .btn::before { background: rgba(0, 0, 0, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.drop .btn .arw { margin-left: auto; color: var(--muted); }
 .drop .static { cursor: default; }
 .ico-discord { font-style: normal; }
 .ico-discord::before { content: "\f392"; font-family: "Font Awesome 6 Brands"; font-style: normal; font-weight: 400; font-size: 1.15em; letter-spacing: 0; }
