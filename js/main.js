@@ -25,7 +25,6 @@
     n: pad2(i + 1),
     title: String(p.titulo || 'untitled'),
     link: p.link || L.nexus || '#',
-    code: p.codigo || L.github || '#',
     img: p.imagem || '',
     featured: p.destaque !== false,
   }));
@@ -35,7 +34,11 @@
   /* ---------- links do botão "my links" ---------- */
   $$('[data-link]').forEach((e) => {
     const v = L[e.dataset.link];
-    if (!v) return;
+    if (!v) {
+      // link ainda vazio (ex.: sources): o botão aparece, mas não leva a lugar nenhum
+      if (e.tagName === 'A') e.addEventListener('click', (ev) => ev.preventDefault());
+      return;
+    }
     if (e.tagName === 'A') e.href = v;
     else e.textContent = v;
   });
@@ -209,20 +212,6 @@
       setTimeout(() => { swiped = false; }, 60);
       go(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }
-  });
-
-  /* ---------- sources: lista de todos os projetos ---------- */
-  const list = $('.src-list');
-  projects.forEach((p) => {
-    const li = el('li', 'src-row');
-    li.dataset.r = '';
-    const a = el('a', 'btn mag');
-    a.href = p.code;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.append(el('span', 'lbl', 'source  →'));
-    li.append(el('span', 'src-n', p.n), el('span', 'src-name', p.title), a);
-    list.append(li);
   });
 
   /* ---------- conteúdo aparecendo conforme desce ---------- */

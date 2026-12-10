@@ -10,7 +10,7 @@ const LINKS = {
   nexus:   "https://www.nexusmods.com/profile/imAurorangel",
   gunslol: "https://guns.lol/aurorangel",   // ← troque pelo seu link quando criar a página
   discord: "@aurorangel_",                  // aparece só como texto, não é link
-  github:  "https://github.com/Aurorangel", // usado em "sources" quando o projeto não tem link de código
+  sources: "",                              // ← link do seu GitHub (botão "sources" do topo). Vazio = botão não leva a lugar nenhum
 };
 
 
@@ -26,38 +26,33 @@ const MAX_NO_CARROSSEL = 5;
 
    titulo   → nome que aparece no card
    link     → página do mod (Nexus, etc). Se deixar "", leva pro seu perfil do Nexus
-   codigo   → link do código-fonte (aparece em "sources"). Se deixar "", leva pro seu GitHub
    imagem   → opcional. Ex.: "img/projetos/meu-mod.webp" (aparece escurecida no fundo do card)
-   destaque → true  = aparece no carrossel E em sources
-              false = aparece só em sources
+   destaque → true  = aparece no carrossel
+              false = fica guardado aqui, mas não aparece no site
 
    O número (01, 02, 03...) é automático: segue a ordem da lista. */
 const PROJETOS = [
   {
     titulo: "auto perk unlocking",
     link: "",
-    codigo: "",
     imagem: "",
     destaque: true,
   },
   {
     titulo: "enchantment unlocker",
     link: "",
-    codigo: "",
     imagem: "",
     destaque: true,
   },
   {
     titulo: "project 03",        // ← troque pelo nome do 3º projeto
     link: "",
-    codigo: "",
     imagem: "",
     destaque: true,
   },
   {
     titulo: "infinite poisons",
     link: "",
-    codigo: "",
     imagem: "",
     destaque: true,
   },

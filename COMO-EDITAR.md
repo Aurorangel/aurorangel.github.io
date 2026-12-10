@@ -29,14 +29,13 @@ Abra `js/conteudo.js`, copie um bloco `{ ... },` da lista `PROJETOS` e cole no f
   {
     titulo: "nome do mod",
     link: "https://www.nexusmods.com/skyrimspecialedition/mods/12345",
-    codigo: "https://github.com/Aurorangel/nome-do-repo",
     imagem: "",
     destaque: true,
   },
 ```
 
-- `destaque: true` → entra no carrossel **e** em sources
-- `destaque: false` → só aparece em sources
+- `destaque: true` → entra no carrossel
+- `destaque: false` → fica guardado no arquivo, mas não aparece no site
 - O carrossel mostra no máximo `MAX_NO_CARROSSEL` projetos (hoje: 5). Se passar disso, ficam os mais recentes.
 - O número (01, 02…) é automático, pela ordem da lista.
 - Imagem no card (opcional): coloque o arquivo em `img/projetos/` e escreva o caminho, ex. `"img/projetos/meu-mod.webp"`.
@@ -44,6 +43,7 @@ Abra `js/conteudo.js`, copie um bloco `{ ... },` da lista `PROJETOS` e cole no f
 ## Trocar os links do "my links"
 
 No topo de `js/conteudo.js`, em `LINKS`. O do guns.lol está provisório (`guns.lol/aurorangel`).
+O botão **sources** do topo usa `LINKS.sources`: cole ali o link do seu GitHub.
 
 ## Ajustar o efeito dos botões
 

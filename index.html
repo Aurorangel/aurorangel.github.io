@@ -17,7 +17,7 @@
   <!-- fonte Jost (a mesma do PPT) e ícone do Discord -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5/index.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preload" as="image" href="img/hero.webp">
 </head>
 <body>
@@ -29,7 +29,7 @@
     <nav class="nav" aria-label="main">
       <div class="nav-item" style="--i:0"><a class="btn mag" href="#home"><span class="lbl">home</span></a></div>
       <div class="nav-item" style="--i:1"><a class="btn mag" href="#projects"><span class="lbl">projects</span></a></div>
-      <div class="nav-item" style="--i:2"><a class="btn mag" href="#sources"><span class="lbl">sources</span></a></div>
+      <div class="nav-item" style="--i:2"><a class="btn mag" data-link="sources" href="#" target="_blank" rel="noopener"><span class="lbl">sources</span><span class="ext" aria-label="(external link)">↗</span></a></div>
       <div class="nav-item" style="--i:3"><a class="btn mag" href="#about"><span class="lbl">about me</span></a></div>
       <div class="nav-item" style="--i:4" id="links">
         <button class="btn mag" type="button" aria-expanded="false" aria-controls="links-menu"><span class="lbl">my links</span></button>
@@ -77,14 +77,6 @@
       </div>
     </section>
 
-    <!-- ================= SOURCES =================
-         A lista também vem de js/conteudo.js (todos os projetos, não só os do carrossel) -->
-    <section class="sec" id="sources">
-      <h2 class="sec-title" data-r>sources</h2>
-      <p class="src-note" data-r>everything is gpl-3.0</p>
-      <ol class="src-list"></ol>
-    </section>
-
     <!-- ================= ABOUT ME (slide 4) ================= -->
     <section class="sec" id="about">
       <h2 class="sec-title" data-r>about me</h2>
@@ -113,7 +105,7 @@
     </div>
   </footer>
 
-  <script src="js/conteudo.js?v=13"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/conteudo.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>
