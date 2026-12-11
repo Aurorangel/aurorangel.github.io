@@ -17,7 +17,7 @@ const LINKS = {
 /* ---------- PROJETOS ----------
    Máximo de projetos no carrossel. Se você marcar mais que isso
    como destaque, o carrossel mostra os MAIS RECENTES (os últimos da lista). */
-const MAX_NO_CARROSSEL = 5;
+const MAX_NO_CARROSSEL = 6;
 
 /* Como adicionar um projeto novo:
    1. copie um bloco { ... }, do "{" até o "},"
@@ -33,27 +33,39 @@ const MAX_NO_CARROSSEL = 5;
    O número (01, 02, 03...) é automático: segue a ordem da lista. */
 const PROJETOS = [
   {
-    titulo: "auto perk unlocking",
-    link: "",
-    imagem: "",
+    titulo: "automatic perk unlocking",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/88485",
+    imagem: "img/projetos/automatic-perk-unlocking.webp",
     destaque: true,
   },
   {
-    titulo: "enchantment unlocker",
-    link: "",
-    imagem: "",
+    titulo: "enchant auto unlocker",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/200723",
+    imagem: "img/projetos/enchant-auto-unlocker.webp",
     destaque: true,
   },
   {
-    titulo: "project 03",        // ← troque pelo nome do 3º projeto
-    link: "",
-    imagem: "",
+    titulo: "infinite stars",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/202723",
+    imagem: "img/projetos/infinite-stars.webp",
     destaque: true,
   },
   {
-    titulo: "infinite poisons",
-    link: "",
-    imagem: "",
+    titulo: "infinite poison",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/202722",
+    imagem: "img/projetos/infinite-poison.webp",
+    destaque: true,
+  },
+  {
+    titulo: "mehrunes reward thee",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/202718",
+    imagem: "img/projetos/mehrunes-reward-thee.webp",
+    destaque: true,
+  },
+  {
+    titulo: "nsm perk points",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/202727",
+    imagem: "img/projetos/nsm-perk-points.webp",
     destaque: true,
   },
 ];
