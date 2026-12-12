@@ -17,7 +17,7 @@ const LINKS = {
 /* ---------- PROJETOS ----------
    Máximo de projetos no carrossel. Se você marcar mais que isso
    como destaque, o carrossel mostra os MAIS RECENTES (os últimos da lista). */
-const MAX_NO_CARROSSEL = 6;
+const MAX_NO_CARROSSEL = 7;
 
 /* Como adicionar um projeto novo:
    1. copie um bloco { ... }, do "{" até o "},"
@@ -66,6 +66,12 @@ const PROJETOS = [
     titulo: "nsm perk points",
     link: "https://www.nexusmods.com/skyrimspecialedition/mods/202727",
     imagem: "img/projetos/nsm-perk-points.webp",
+    destaque: true,
+  },
+  {
+    titulo: "calendar wait menu",
+    link: "https://www.nexusmods.com/skyrimspecialedition/mods/202976",
+    imagem: "img/projetos/calendar-wait-menu.webp",
     destaque: true,
   },
 ];
